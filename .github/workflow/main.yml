@@ -14,7 +14,7 @@ on:
 jobs:
   lint-and-format:
     name: "Lint and Format Checks"
-    runs-on: debian-trixie:slim
+    runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
