@@ -15,12 +15,8 @@ pytestmark = pytest.mark.vni
 
 valid_mac = "22:22:22:22:22:22"
 
-invalid_mac_addresses = [
-    "00:11:22",
-    "00-11-22-33-44-55",
-    "001122334455",
-    "invalid_value"
-]
+invalid_mac_addresses = ["00:11:22", "00-11-22-33-44-55", "001122334455", "invalid_value"]
+
 
 @pytest.fixture
 def vni():
@@ -77,7 +73,7 @@ class TestChangeMac:
         initial_mac_address = get_mac_address(iface=iface_name)
         assert vni.get("address") == initial_mac_address
 
-        def missing_iproute2_dependency(*args, **kwargs): # noqa
+        def missing_iproute2_dependency(*args, **kwargs):  # noqa
             raise FileNotFoundError(2, "No such file of directory", "ip")
 
         with monkeypatch.context() as mp:
