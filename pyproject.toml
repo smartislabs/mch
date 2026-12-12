@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mch"
+version = "0.1.0"
+description = "Add lightweight MAC address changer written in Python"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+keywords = ["mac", "mac-address", "network", "cli"]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Networking",
+]
+
+[dependency-groups]
+dev = ["pytest>=9.2.0", "pytest-cov>=7.1.0", "ruff>=0.17.6"]
+
+[project.scripts]
+mch = "mch.main:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "C901",   # McCabe complexity
+    "ARG001", # unused arguments in functions
+]
+ignore = [
+    "W191", # indentation contains tabs
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.pytest.ini_options]
+pythonpath = ["src/", "tests/"]
+addopts = [
+    "--cov=mch",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--cov-report=html:/reports/coverage",
+]
+markers = [
+    "vni: tests requiriing virtual network interface (Docker-based network testing)",
+]
