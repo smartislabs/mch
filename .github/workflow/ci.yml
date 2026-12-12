@@ -4,8 +4,9 @@ name: Lint and Format Checks
 on:
   push:
   pull_request:
-    - "src/**"
-    - "test/**"
+    paths:
+      - "src/**"
+      - "test/**"
 
   workflow_dispatch: # run workflow manually
 
