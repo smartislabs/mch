@@ -69,6 +69,10 @@ jobs:
             --cov-report=xml:/reports/coverage.xml \
             --cov-report=html:/reports/coverage-html
 
+      - name: Stop NetLab
+        if: always()
+        run: docker compose down
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v7
@@ -76,7 +80,3 @@ jobs:
           name: test-reports
           path: reports/
           retention-days: 30
-
-      - name: Stop NetLab
-        if: always()
-        run: docker compose down
