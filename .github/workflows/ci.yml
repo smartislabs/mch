@@ -49,3 +49,9 @@ jobs:
         run: |
           docker --version
           docker compose version
+
+      - name: Start NetLab
+        run: docker compose up -d
+
+      - name: Check network interfaces
+        run: docker compose exec -T netlab ip link show
