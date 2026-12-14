@@ -67,7 +67,7 @@ jobs:
       - name: Run tests
         run: |
           docker compose exec -T netlab uv run --locked pytest tests/ -v \
-            --junitxml=/reports/junit.xml \
+            --junitxml=/reports/junit.xml -o junit_family=legacy \
             --cov=src \
             --cov-branch \
             --cov-report=term-missing \
