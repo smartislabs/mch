@@ -1,5 +1,5 @@
 
-name: Lint and Format Checks
+name: Lint, Format Checks, Tests
 
 on:
   push:
@@ -51,7 +51,7 @@ jobs:
           docker compose version
 
       - name: Start NetLab
-        run: docker compose up -d
+        run: docker compose up --build -d
 
       - name: Check network configuration
         run: docker compose exec -T netlab ip address show
