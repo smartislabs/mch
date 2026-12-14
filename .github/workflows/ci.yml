@@ -66,8 +66,7 @@ jobs:
             --cov=src \
             --cov-branch \
             --cov-report=term-missing \
-            --cov-report=xml:/reports/coverage.xml \
-            --cov-report=html:/reports/coverage-html
+            --cov-report=xml:/reports/coverage.xml
 
       - name: Stop NetLab
         if: always()
@@ -80,3 +79,11 @@ jobs:
           name: test-reports
           path: reports/
           retention-days: 30
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          files: reports/coverage.xml
+          disable_search: true
+          fail_ci_if_error: true
+          token: ${{ secrets.CODECOV_TOKEN }}
