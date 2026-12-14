@@ -53,5 +53,10 @@ jobs:
       - name: Start NetLab
         run: docker compose up -d
 
-      - name: Check network interfaces
-        run: docker compose exec -T netlab ip link show
+      - name: Check network configuration
+        run: |
+          docker compose exec -T netlab ip link show
+          docker compose exec -T netlab ip address show
+          docker compose exec -T netlab ip route show
+
+      
