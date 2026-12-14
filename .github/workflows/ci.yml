@@ -60,7 +60,21 @@ jobs:
         run: docker compose exec -T netlab ip route show
 
       - name: Run tests
-        run: docker compose exec -T netlab uv run --locked pytest tests/ -v
+        run: docker compose exec -T netlab uv run --locked pytest tests/ -v \
+          --junitxml=/reports/junit.xml \
+          --cov=src \
+          --cov-branch \
+          --cov-report=term-missing \
+          --cov-report=xml:/reports/coverage.xml \
+          --cov-report=html:/reports/coverage-html
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: reports/
+          retention-days: 30
 
       - name: Stop NetLab
         if: always()
