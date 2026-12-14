@@ -54,9 +54,14 @@ jobs:
         run: docker compose up -d
 
       - name: Check network configuration
-        run: |
-          docker compose exec -T netlab ip link show
-          docker compose exec -T netlab ip address show
-          docker compose exec -T netlab ip route show
+        run: docker compose exec -T netlab ip address show
 
-      
+      - name: Check network routing
+        run: docker compose exec -T netlab ip route show
+
+      - name: Run tests
+        run: docker compose exec -T netlab uv run --locked pytest tests/ -v
+
+      - name: Stop NetLab
+        if: always()
+        run: docker compose down
